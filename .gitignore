@@ -1,0 +1,4 @@
+# Never publish the owner-only unlock codes
+OWNER-ONLY-*.csv
+*.csv
+.DS_Store
