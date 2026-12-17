@@ -4,7 +4,7 @@
 
 Mukti Archive ("mukti" means freedom or liberation) is a free-to-view website of 1,020 original paintings. Each painting belongs to a dated historical theme and comes with a short written briefing. The site is available in Bengali and the six official languages of the United Nations: Arabic, Chinese, English, French, Russian and Spanish.
 
-Live site: `https://<your-username>.github.io/mukti-archive/`
+Live site: https://mailjoy75-bot.github.io/Mukti-Archive/
 
 ---
 
