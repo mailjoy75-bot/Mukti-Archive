@@ -39,10 +39,10 @@ Each theme is a specific moment, for example *Defying the ban* (21 February 1952
 
 - **Learn:** each chapter has a written history, and each painting opens a detail view with its date, briefing, the chapter's full story and a timeline, in all seven languages.
 - **Browse:** choose a language, then a chapter, then a theme. All paintings are free to view. Previews carry an on-screen "PREVIEW" watermark.
-- **Download:** tapping Download opens a payment box. Buyers in Bangladesh pay BDT 100.00 by bank transfer or bKash. Buyers elsewhere pay USD 1.00 by bank transfer. The buyer writes the painting number in the payment note and sends the transaction details to the contact shown. After payment is confirmed, the owner provides a painting-specific unlock code. Downloaded files contain no watermark, only the printed date caption.
-- **Single file:** the whole site is one static file, `index.html`. There is no server and no database.
+- **Download:** the payment box supports manual payment (BDT 100 in Bangladesh; USD 1 elsewhere), followed by owner confirmation and a painting-specific unlock code. The buyer includes the displayed reference (`MUKTI-` plus the four-digit artwork number) with payment and sends proof to the configured contact. This update intentionally leaves payment and contact details unconfigured, so the page warns visitors not to pay until the owner adds valid public details. Downloaded files contain no watermark, only the printed date caption.
+- **Single file:** the site is delivered as one static file, `index.html`. This repository includes no payment server or database; optional API settings require a separately operated service.
 
-> Payments are confirmed manually. The unlock check runs in the browser, so it is only a deterrent to casual downloading and cannot provide tamper-proof payment enforcement. Configure the contact details before accepting payments.
+> Manual payments require the owner to publish payment instructions and a contact method. The unlock check runs in the browser, so it is only a deterrent to casual downloading and cannot provide tamper-proof payment enforcement.
 
 ## Accuracy and sources
 
