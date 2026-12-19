@@ -13,7 +13,7 @@ Live site: https://mailjoy75-bot.github.io/Mukti-Archive/
 1. **Remember** the movement and the war that created Bangladesh.
 2. **Teach** the history date by date, so that a visitor learns the sequence of events by browsing, not only by reading.
 3. **Reach everyone** by offering the full archive in Bengali and the six UN languages.
-4. **Keep viewing free.** Anyone can browse every painting. A small fee per download supports the upkeep of the archive.
+4. **Keep viewing free.** Anyone can browse every painting. A small fee per download (BDT 100 in Bangladesh, USD 1 elsewhere) funds research and development of the archive, focused on the Liberation War of Bangladesh: checking facts against sources, adding themes and translations, and keeping viewing free.
 
 ## Scope
 
@@ -37,11 +37,12 @@ Each theme is a specific moment, for example *Defying the ban* (21 February 1952
 
 ## How the site works
 
+- **Learn:** each chapter has a written history, and each painting opens a detail view with its date, briefing, the chapter's full story and a timeline, in all seven languages.
 - **Browse:** choose a language, then a chapter, then a theme. All paintings are free to view. Previews carry an on-screen "PREVIEW" watermark.
-- **Download:** each painting costs USD 1, shown in Bangladeshi taka at a live approximate rate. The buyer pays by the method shown on the site, sends proof of payment, and receives an unlock code for that painting. Entering the code reveals the SVG and PNG download buttons. Downloaded files contain no watermark, only the printed date caption.
+- **Download:** tapping Download opens a payment box. Buyers in Bangladesh pay BDT 100.00 by bank transfer or bKash. Buyers elsewhere pay USD 1.00 by bank transfer. The buyer writes the painting number in the payment note and sends the transaction details to the contact shown. After payment is confirmed, the owner provides a painting-specific unlock code. Downloaded files contain no watermark, only the printed date caption.
 - **Single file:** the whole site is one static file, `index.html`. There is no server and no database.
 
-> Payment is checked by hand by the site owner. The unlock check in the page is a light barrier against casual downloading. It is not a guarantee against determined copying.
+> Payments are confirmed manually. The unlock check runs in the browser, so it is only a deterrent to casual downloading and cannot provide tamper-proof payment enforcement. Configure the contact details before accepting payments.
 
 ## Accuracy and sources
 
@@ -76,13 +77,13 @@ By contributing, you confirm that you have the right to share your contribution 
 
 - The site has no analytics, advertising or accounts.
 - The browser stores only the numbers of paintings you have unlocked, locally on your own device.
-- It loads fonts from Google Fonts and an approximate exchange rate from `open.er-api.com`, so those services can see standard request information.
+- It loads fonts from Google Fonts, so that service can see standard request information.
 
 ## Security notes for maintainers
 
-- **Never commit `OWNER-ONLY-unlock-codes.csv`.** It contains every unlock code. The included `.gitignore` excludes it.
-- The repository contains only hashes of the codes, never the codes themselves.
-- Before launch, set your contact line (`CONTACT`) and any optional payment settings (`BKASH`, `NAGAD`, `PAYLINK`) near the top of the script in `index.html`.
+- **Never commit `OWNER-ONLY-unlock-codes.csv`.** It holds the older per-painting codes. The included `.gitignore` excludes it.
+- Payment account details are intentionally omitted from this update. Values added to this static page are public; only add details you intend to publish.
+- Configure `CONTACT` and any intended-public payment details in `index.html` before accepting payments. Optional gateway settings (`PAYLINK`, `API_BASE`) are in the same section.
 
 ## License
 
@@ -90,7 +91,7 @@ By contributing, you confirm that you have the right to share your contribution 
 
 ## Contact
 
-Maintainer: *Md. Anisur Rahman* · Contact: *add email or WhatsApp here*
+Maintainer: *Md. Anisur Rahman* · Add the payment contact in `CONTACT` near the top of `index.html`.
 
 ---
 
