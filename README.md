@@ -82,3 +82,86 @@ Keep the `videos` folder next to `index.html`. The site loads each video as `vid
 ## Contact
 
 Maintainer: *Md. Anisur Rahman* · *add email or WhatsApp here*
+
+## Cloudflare free-tier security integration
+
+The repository includes an opt-in Cloudflare Worker implementation that keeps unlock verification and private media behind server-side controls. The existing GitHub Pages gallery remains fully functional when `API_BASE` is empty.
+
+### Repository components
+
+- `worker/src/index.js` - Worker API for health checks, unlock validation, entitlement cookies and R2 downloads.
+- `migrations/0001_init.sql` - D1 tables for hashed codes, entitlements, rate limits and checkout idempotency.
+- `wrangler.toml` - Worker, D1 and R2 bindings. Placeholder IDs must be replaced locally and privately.
+- `test/` - Security and HTTP behavior tests.
+
+### Owner-side requirements
+
+Create and configure these resources in the Cloudflare account:
+
+1. A D1 database named `mukti_archive`.
+2. An R2 bucket named `mukti-archive-private`.
+3. A Worker service from this directory.
+4. These Worker secrets:
+   - `UNLOCK_PEPPER`: random long secret used only for HMAC-hashed download codes.
+   - `CAPABILITY_SECRET`: random long secret used for short-lived download capabilities.
+   - `ADMIN_TOKEN`: random bearer token used to create codes; never place this in the repository or in `index.html`.
+5. Optional: set `PUBLIC_SITE_ORIGIN` to the exact GitHub Pages origin.
+6. Set `<meta name="mukti-api-base" content="https://your-worker.example">` in `index.html` only after the Worker and D1 are verified.
+
+Do not commit database IDs, bearer tokens, payment secrets or generated download codes.
+
+### D1 setup
+
+```bash
+npm install
+npx wrangler d1 create mukti_archive
+npx wrangler r2 bucket create mukti-archive-private
+```
+
+Update `wrangler.toml` with the D1 database ID returned by `d1 create`. Keep the real value out of source control if it is organization-sensitive; use a local `wrangler.local.toml` pattern or deployment-time environment configuration. With that configured, apply the migration:
+
+```bash
+npx wrangler d1 migrations apply mukti_archive
+```
+
+Set secrets from an authorized shell:
+
+```bash
+npx wrangler secret put UNLOCK_PEPPER
+npx wrangler secret put CAPABILITY_SECRET
+npx wrangler secret put ADMIN_TOKEN
+```
+
+### R2 media layout
+
+Upload private source files using these key names:
+
+```text
+paintings/mukti-archive-0001.svg
+paintings/mukti-archive-0001.png
+histories/theme00.txt
+videos/theme00.mp4
+```
+
+Numbers `0001` through `1020` identify paintings. The 60 history and video objects use theme numbers `00` through `59`.
+
+### Create a download code
+
+```bash
+curl -X POST "https://your-worker.example/api/admin/codes" \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"art":1,"code":"ABCDEF123456"}'
+```
+
+The Worker stores only an HMAC hash of the code. Return the code to the purchaser out of band through an owner-approved channel.
+
+### Local test and development
+
+```bash
+npm test
+npm run d1:migrate:local
+npm run worker:dev
+```
+
+The default GitHub Pages workflow remains a static deployment. No Cloudflare deployment or production secret is configured or triggered by this repository update.

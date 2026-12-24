@@ -1,0 +1,16 @@
+name = "mukti-archive"
+main = "worker/src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+PUBLIC_SITE_ORIGIN = "https://mailjoy75-bot.github.io"
+COOKIE_SECURE = "true"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mukti_archive"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "mukti-archive-private"
