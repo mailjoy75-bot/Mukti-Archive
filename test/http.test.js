@@ -116,3 +116,36 @@ test("unlock rate limit rejects after the configured window limit", async () => 
   }), env);
   assert.equal(response.status, 429);
 });
+
+test("successful unlock issues stable subject and short-lived capability cookies", async () => {
+  const worker = await import("../worker/src/index.js");
+  const pepper = "test-unlock-pepper";
+  const capabilitySecret = "test-capability-secret";
+  const code = "ABCDEFGHIJK1";
+  const hash = await worker.codeHash(pepper, 42, code);
+  const db = {
+    prepare: query => ({
+      bind: (...values) => ({
+        first: async () => query.includes("rate_limits") ? { count: 1 } : query.includes("download_codes") && values[1] === hash ? { 1: 1 } : null,
+        run: async () => ({ success: true }),
+      }),
+    }),
+  };
+  const env = {
+    PUBLIC_SITE_ORIGIN: "https://site.example",
+    COOKIE_SECURE: "false",
+    UNLOCK_PEPPER: pepper,
+    CAPABILITY_SECRET: capabilitySecret,
+    DB: db,
+  };
+  const response = await handleRequest(new Request("https://worker.example/api/unlock", {
+    method: "POST",
+    headers: { origin: "https://site.example", "content-type": "application/json" },
+    body: JSON.stringify({ art: 42, code }),
+  }), env);
+  assert.equal(response.status, 200);
+  const cookies = response.headers.getSetCookie();
+  assert.equal(cookies.length, 2);
+  assert.match(cookies[0], /mukti_subject=.*HttpOnly/);
+  assert.match(cookies[1], /mukti_cap=.*Max-Age=900/);
+});
